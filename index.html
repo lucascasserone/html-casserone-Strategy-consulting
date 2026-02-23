@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casserone Strategy & Data | Performance e Inteligência de Negócios</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-primary: #0f172a;
+            --brand-accent: #c5a059;
+            --brand-bg: #ffffff;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--brand-bg);
+            color: var(--brand-primary);
+            scroll-behavior: smooth;
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+        .btn-gold {
+            background-color: var(--brand-accent);
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+        .btn-gold:hover {
+            filter: brightness(1.1);
+            transform: translateY(-1px);
+        }
+        .nav-link {
+            position: relative;
+            transition: color 0.3s;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -2px;
+            left: 0;
+            background-color: var(--brand-accent);
+            transition: width 0.3s;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .metric-card {
+            border-left: 1px solid #e2e8f0;
+            padding: 2rem;
+            transition: all 0.4s ease;
+        }
+        .metric-card:hover {
+            background-color: #f8fafc;
+            border-left-color: var(--brand-accent);
+        }
+        
+        /* Segment Cards Styles */
+        .segment-card {
+            border: 1px solid #f1f5f9;
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .segment-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--brand-accent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .segment-card:hover {
+            border-color: transparent;
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.05);
+        }
+        .segment-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        /* Simulator Styles */
+        .data-dot {
+            width: 4px;
+            height: 4px;
+            background: #c5a059;
+            border-radius: 50%;
+            position: absolute;
+            opacity: 0;
+            filter: blur(1px);
+        }
+        .grid-bg {
+            background-image: linear-gradient(rgba(197, 160, 89, 0.05) 1px, transparent 1px), 
+                              linear-gradient(90deg, rgba(197, 160, 89, 0.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        
+        .stack-chip {
+            background: rgba(197, 160, 89, 0.1);
+            border: 1px solid rgba(197, 160, 89, 0.2);
+            padding: 4px 10px;
+            border-radius: 2px;
+            font-size: 8px;
+            color: #c5a059;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        #efficiencyLine {
+            transition: stroke-dashoffset 0.5s ease-out;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header / Nav -->
+    <nav class="py-6 sticky top-0 bg-white/95 backdrop-blur-sm z-50 border-b border-gray-100">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-slate-900 flex items-center justify-center cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <span class="text-white font-serif font-bold text-xl italic">C</span>
+                </div>
+                <span class="text-xl font-bold tracking-tighter uppercase">Casserone <span class="font-light text-slate-500">Strategy</span></span>
+            </div>
+            <div class="hidden md:flex gap-10 text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">
+                <a href="#solucoes" class="nav-link hover:text-black font-semibold">Soluções</a>
+                <a href="#performance" class="nav-link hover:text-black font-semibold">Performance</a>
+                <a href="#sobre" class="nav-link hover:text-black font-semibold">Expertise</a>
+                <a href="https://wa.me/5511947639729?text=Olá%20Marco,%20gostaria%20de%20agendar%20um%20diagnóstico%20estratégico." target="_blank" class="text-slate-900 border-b-2 border-slate-900 pb-1 font-bold">Agendar Consultoria</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="solucoes" class="relative py-28 md:py-40 overflow-hidden">
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="max-w-4xl">
+                <span class="text-[#c5a059] font-bold text-[10px] uppercase tracking-[0.5em] mb-6 block">Strategic Intelligence & Global Performance</span>
+                <h1 class="text-5xl md:text-7xl font-bold text-slate-900 leading-[1.05] mb-8">
+                    Precisão Estratégica para <br><span class="italic text-slate-400">Escala de Negócio.</span>
+                </h1>
+                <p class="text-xl text-slate-600 mb-12 leading-relaxed max-w-2xl">
+                    Integramos excelência operacional e inteligência preditiva para transformar cadeias de valor em resultados financeiros exponenciais. Decisões fundamentadas em dados, executadas com agilidade.
+                </p>
+                <div class="flex flex-col sm:sm:flex-row gap-6">
+                    <a href="https://wa.me/5511947639729?text=Olá%20Marco,%20gostaria%20de%20agendar%20um%20diagnóstico%20estratégico." target="_blank" class="btn-gold px-12 py-5 rounded-sm font-bold uppercase text-center text-[10px] tracking-widest shadow-xl shadow-yellow-900/10">
+                        Agendar Diagnóstico Executivo
+                    </a>
+                    <a href="#performance" class="px-12 py-5 border border-slate-200 rounded-sm font-bold uppercase text-[10px] tracking-widest hover:bg-slate-50 transition text-center">
+                        Ver Indicadores de Impacto
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="absolute top-0 right-0 -z-10 w-1/3 h-full bg-slate-50/50 skew-x-[-12deg] translate-x-20"></div>
+    </section>
+
+    <!-- Expertise em Segmentos Globais - FULL STACK -->
+    <section class="py-32 bg-white border-y border-gray-100">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-10 mb-20">
+                <div class="max-w-xl">
+                    <span class="text-[#c5a059] font-bold text-[10px] uppercase tracking-[0.4em] mb-4 block">Market Specialization</span>
+                    <h2 class="text-4xl md:text-5xl font-bold text-slate-900 mb-6">Verticalidade em <br><span class="italic text-slate-400">Setores Estratégicos.</span></h2>
+                    <p class="text-slate-500 font-light text-lg">Especialização técnica para resolver gargalos críticos em mercados de alta complexidade.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 01. Indústrias em Digitalização -->
+                <div class="segment-card p-10 bg-white">
+                    <span class="text-[10px] font-bold text-slate-300 mb-6 block font-mono">/ 01</span>
+                    <h4 class="text-xl font-bold mb-4 italic">Indústrias em Digitalização</h4>
+                    <p class="text-xs text-slate-500 leading-relaxed mb-8">Modernização de plantas fabris através de dados. Foco em redução de perdas, manutenção preditiva e visibilidade total da cadeia produtiva (End-to-End).</p>
+                    <div class="flex flex-col gap-2">
+                        <span class="text-[8px] font-bold text-slate-400 uppercase tracking-widest flex items-center gap-2">
+                            <span class="w-1 h-1 bg-[#c5a059]"></span> Industrial Analytics
+                        </span>
+                        <span class="text-[8px] font-bold text-slate-400 uppercase tracking-widest flex items-center gap-2">
+                            <span class="w-1 h-1 bg-[#c5a059]"></span> OEE Optimization
+                        </span>
+                    </div>
+                </div>
+
+                <!-- 02. Retail Online & Offline -->
+                <div class="segment-card p-10 bg-white">
+                    <span class="text-[10px] font-bold text-slate-300 mb-6 block font-mono">/ 02</span>
+                    <h4 class="text-xl font-bold mb-4 italic">Retail Online & Offline</h4>
+                    <p class="text-xs text-slate-500 leading-relaxed mb-8">Unificação da jornada do cliente. Inteligência de sortimento, precificação dinâmica e otimização de estoque para canais físicos e e-commerce.</p>
+                    <div class="flex flex-col gap-2">
+                        <span class="text-[8px] font-bold text-slate-400 uppercase tracking-widest flex items-center gap-2">
+                            <span class="w-1 h-1 bg-[#c5a059]"></span> Omni-channel Strategy
+                        </span>
+                        <span class="text-[8px] font-bold text-slate-400 uppercase tracking-widest flex items-center gap-2">
+                            <span class="w-1 h-1 bg-[#c5a059]"></span> Inventory Velocity
+                        </span>
+                    </div>
+                </div>
+
+                <!-- 03. Fintech & Bancos -->
+                <div class="segment-card p-10 bg-white">
+                    <span class="text-[10px] font-bold text-slate-300 mb-6 block font-mono">/ 03</span>
+                    <h4 class="text-xl font-bold mb-4 italic">Fintech & Bancos</h4>
+                    <p class="text-xs text-slate-500 leading-relaxed mb-8">Modelagem de performance digital e análise de funil para produtos financeiros. Foco em aquisição eficiente e rentabilização da base de usuários.</p>
+                    <div class="flex flex-col gap-2">
+                        <span class="text-[8px] font-bold text-slate-400 uppercase tracking-widest flex items-center gap-2">
+                            <span class="w-1 h-1 bg-[#c5a059]"></span> Funnel Performance
+                        </span>
+                        <span class="text-[8px] font-bold text-slate-400 uppercase tracking-widest flex items-center gap-2">
+                            <span class="w-1 h-1 bg-[#c5a059]"></span> Customer Economics
+                        </span>
+                    </div>
+                </div>
+
+                <!-- 04. Serviços & Startups -->
+                <div class="segment-card p-10 bg-white">
+                    <span class="text-[10px] font-bold text-slate-300 mb-6 block font-mono">/ 04</span>
+                    <h4 class="text-xl font-bold mb-4 italic">Serviços & Startups</h4>
+                    <p class="text-xs text-slate-500 leading-relaxed mb-8">Aceleração de escala para modelos recorrentes. Gestão de Churn, LTV e automação de processos para crescimento sustentável com foco em unit economics.</p>
+                    <div class="flex flex-col gap-2">
+                        <span class="text-[8px] font-bold text-slate-400 uppercase tracking-widest flex items-center gap-2">
+                            <span class="w-1 h-1 bg-[#c5a059]"></span> Churn Management
+                        </span>
+                        <span class="text-[8px] font-bold text-slate-400 uppercase tracking-widest flex items-center gap-2">
+                            <span class="w-1 h-1 bg-[#c5a059]"></span> Scalability Framework
+                        </span>
+                    </div>
+                </div>
+
+                <!-- 05. Consumer Electronics -->
+                <div class="segment-card p-10 bg-white">
+                    <span class="text-[10px] font-bold text-slate-300 mb-6 block font-mono">/ 05</span>
+                    <h4 class="text-xl font-bold mb-4 italic">Consumer Electronics</h4>
+                    <p class="text-xs text-slate-500 leading-relaxed mb-8">Estratégias de sell-out e inteligência de mercado para bens duráveis. Monitoramento de share e performance de canais de distribuição.</p>
+                    <div class="flex flex-col gap-2">
+                        <span class="text-[8px] font-bold text-slate-400 uppercase tracking-widest flex items-center gap-2">
+                            <span class="w-1 h-1 bg-[#c5a059]"></span> Market Share Insights
+                        </span>
+                        <span class="text-[8px] font-bold text-slate-400 uppercase tracking-widest flex items-center gap-2">
+                            <span class="w-1 h-1 bg-[#c5a059]"></span> Channel Performance
+                        </span>
+                    </div>
+                </div>
+
+                <!-- 06. Professional Services -->
+                <div class="segment-card p-10 bg-white">
+                    <span class="text-[10px] font-bold text-slate-300 mb-6 block font-mono">/ 06</span>
+                    <h4 class="text-xl font-bold mb-4 italic">Professional Services</h4>
+                    <p class="text-xs text-slate-500 leading-relaxed mb-8">Transformação operacional para consultorias e serviços especializados. Otimização de margens e governança de dados para alta gestão.</p>
+                    <div class="flex flex-col gap-2">
+                        <span class="text-[8px] font-bold text-slate-400 uppercase tracking-widest flex items-center gap-2">
+                            <span class="w-1 h-1 bg-[#c5a059]"></span> Operational Excellence
+                        </span>
+                        <span class="text-[8px] font-bold text-slate-400 uppercase tracking-widest flex items-center gap-2">
+                            <span class="w-1 h-1 bg-[#c5a059]"></span> Data Governance
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Performance Indicators -->
+    <section id="performance" class="py-24 bg-slate-50">
+        <div class="container mx-auto px-6">
+            <div class="max-w-3xl mb-16">
+                <span class="text-[#c5a059] font-bold text-[10px] uppercase tracking-[0.3em] mb-4 block">Metrics & Results</span>
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">Onde a Estratégia encontra a <span class="italic text-slate-400">Rentabilidade.</span></h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-0 bg-white shadow-2xl shadow-slate-200">
+                <div class="metric-card">
+                    <p class="text-[10px] uppercase tracking-widest font-bold text-slate-400 mb-10">Marketing Efficiency</p>
+                    <h4 class="text-5xl font-bold mb-4 text-slate-900">ROI <span class="text-sm font-normal text-slate-400">+35%</span></h4>
+                    <p class="text-sm text-slate-500">Otimização de investimentos em mídia digital através de modelos de propensão.</p>
+                </div>
+                <div class="metric-card">
+                    <p class="text-[10px] uppercase tracking-widest font-bold text-slate-400 mb-10">Inventory Wealth</p>
+                    <h4 class="text-5xl font-bold mb-4 text-slate-900">GMROI <span class="text-sm font-normal text-slate-400">High Impact</span></h4>
+                    <p class="text-sm text-slate-500">Aumento da rentabilidade bruta sobre o investimento em estoque.</p>
+                </div>
+                <div class="metric-card">
+                    <p class="text-[10px] uppercase tracking-widest font-bold text-slate-400 mb-10">Product Velocity</p>
+                    <h4 class="text-5xl font-bold mb-4 text-slate-900">Sell-through <span class="text-sm font-normal text-slate-400">Optimized</span></h4>
+                    <p class="text-sm text-slate-500">Aceleração do giro de estoque através de inteligência de precificação.</p>
+                </div>
+                <div class="metric-card border-t border-gray-100">
+                    <p class="text-[10px] uppercase tracking-widest font-bold text-slate-400 mb-10">Stock Health</p>
+                    <h4 class="text-5xl font-bold mb-4 text-slate-900">Cobertura <span class="text-sm font-normal text-slate-400">Precisão</span></h4>
+                    <p class="text-sm text-slate-500">Redução de rupturas e excessos, garantindo o nível de serviço ideal.</p>
+                </div>
+                <div class="metric-card border-t border-gray-100">
+                    <p class="text-[10px] uppercase tracking-widest font-bold text-slate-400 mb-10">Business Growth</p>
+                    <h4 class="text-5xl font-bold mb-4 text-slate-900">Lift <span class="text-sm font-normal text-slate-400">+18%</span></h4>
+                    <p class="text-sm text-slate-500">Ganho incremental em vendas assistidas através de recomendações baseadas em dados.</p>
+                </div>
+                <div class="metric-card border-t border-gray-100">
+                    <p class="text-[10px] uppercase tracking-widest font-bold text-slate-400 mb-10">Operation Speed</p>
+                    <h4 class="text-5xl font-bold mb-4 text-slate-900">Agilidade <span class="text-sm font-normal text-slate-400">2x Fast</span></h4>
+                    <p class="text-sm text-slate-500">Redução do tempo de resposta operacional através de dashboards executivos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advisory Stack & Intelligence Simulator Section -->
+    <section id="sobre" class="py-32 bg-slate-950 text-white relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full opacity-5 pointer-events-none">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,#c5a059,transparent_50%)]"></div>
+        </div>
+        
+        <div class="container mx-auto px-6 max-w-7xl relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-32 items-center">
+                <div class="space-y-12">
+                    <div class="space-y-4">
+                        <span class="text-[#c5a059] font-bold text-xs uppercase tracking-[0.4em]">Strategic Transformation Framework</span>
+                        <h2 class="text-5xl font-bold leading-tight italic">Advisory Stack 2026: <br>Aceleração de Valor.</h2>
+                    </div>
+                    
+                    <p class="text-slate-400 leading-relaxed text-lg font-light">
+                        Minha consultoria aplica os pilares de aceleração de IA e Dados baseados nos frameworks globais de inteligência, garantindo que a tecnologia seja um motor de lucro.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="p-6 bg-slate-900/50 border border-slate-800 rounded-sm group hover:border-[#c5a059]/50 transition cursor-default">
+                            <h4 class="text-[#c5a059] font-bold text-[10px] uppercase tracking-widest mb-3">01. Process</h4>
+                            <p class="text-sm text-slate-300">Identificação de alavancas de alto ROI e otimização de fluxos.</p>
+                        </div>
+                        <div class="p-6 bg-slate-900/50 border border-slate-800 rounded-sm group hover:border-[#c5a059]/50 transition cursor-default">
+                            <h4 class="text-[#c5a059] font-bold text-[10px] uppercase tracking-widest mb-3">02. People</h4>
+                            <p class="text-sm text-slate-300">Capacitação para liderança data-driven sem barreiras técnicas.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- ADVANCED INTERACTIVE DATA SIMULATOR -->
+                <div class="w-full relative">
+                    <div class="relative bg-slate-900 border border-slate-800 p-8 md:p-10 shadow-3xl ring-1 ring-slate-800">
+                        <div class="flex justify-between items-start mb-10">
+                            <div class="space-y-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                                    <h3 class="text-lg font-bold tracking-tight">Intelligence Lab</h3>
+                                </div>
+                                <p id="statusLabel" class="text-[9px] uppercase tracking-[0.3em] text-slate-500 italic">Stand-by Mode</p>
+                            </div>
+                            <div class="stack-chip">Real-time Analysis</div>
+                        </div>
+
+                        <!-- Visualization Area with Grid -->
+                        <div class="relative h-72 bg-slate-950 border border-slate-800 grid-bg overflow-hidden flex items-center justify-center rounded-sm mb-8" id="simContainer">
+                            
+                            <!-- Efficiency Graph (SVG) -->
+                            <svg class="absolute inset-0 w-full h-full pointer-events-none" preserveAspectRatio="none">
+                                <path id="efficiencyLine" d="M 0 288 Q 150 288 300 288" stroke="#c5a059" stroke-width="2" fill="none" opacity="0.6" />
+                            </svg>
+
+                            <div id="insightPulse" class="relative z-10 w-28 h-28 bg-[#c5a059]/5 rounded-full flex flex-col items-center justify-center transition-all duration-700 scale-0 opacity-0 border border-[#c5a059]/30">
+                                <span class="text-[8px] font-bold text-[#c5a059] uppercase tracking-[0.3em] mb-1">Clear Insight</span>
+                                <span id="insightLevel" class="text-xs font-mono font-bold text-white">0%</span>
+                            </div>
+                        </div>
+
+                        <!-- Controls -->
+                        <div class="space-y-8">
+                            <div class="space-y-4">
+                                <div class="flex justify-between items-center">
+                                    <label class="text-[9px] uppercase tracking-widest text-slate-400 font-bold">Volume de Dados Processados</label>
+                                    <span id="volumeValue" class="text-[#c5a059] font-mono text-sm font-bold">0.0 TB</span>
+                                </div>
+                                <input type="range" id="dataRange" min="0" max="100" value="0" class="w-full h-[2px] bg-slate-800 rounded-lg appearance-none cursor-pointer accent-[#c5a059]">
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-10 pt-6 border-t border-slate-800/50">
+                                <div class="space-y-1">
+                                    <p class="text-[8px] uppercase text-slate-500 font-bold tracking-widest">Efficiency Lift</p>
+                                    <p id="liftVal" class="text-3xl font-bold italic text-white">+0%</p>
+                                </div>
+                                <div class="space-y-1 text-right">
+                                    <p class="text-[8px] uppercase text-slate-500 font-bold tracking-widest">Complexity Index</p>
+                                    <p id="complexityVal" class="text-3xl font-bold italic text-[#c5a059]">Low</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-24 bg-white text-center">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold mb-12">Lidere com <span class="italic text-slate-400">Precisão Estratégica.</span></h2>
+            <a href="https://wa.me/5511947639729?text=Olá%20Marco,%20gostaria%20de%20agendar%20um%20diagnóstico%20estratégico." target="_blank" class="btn-gold inline-block px-16 py-6 rounded-sm font-bold uppercase text-[10px] tracking-[0.3em]">
+                Agendar Diagnóstico Executivo
+            </a>
+            <div class="mt-28 pt-10 border-t border-gray-100 flex flex-col md:flex-row justify-between items-center gap-6">
+                <p class="text-[9px] uppercase font-bold text-slate-400 tracking-[0.4em]">&copy; 2026 Casserone Strategy & Data</p>
+                <div class="flex gap-10 text-[9px] uppercase font-bold text-slate-400 tracking-[0.4em]">
+                    <a href="https://linkedin.com/in/lucascasserone" target="_blank" class="hover:text-black transition">LinkedIn</a>
+                    <a href="mailto:marcolucascasserone@gmail.com" class="hover:text-black transition">Contact</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const range = document.getElementById('dataRange');
+        const volTxt = document.getElementById('volumeValue');
+        const liftTxt = document.getElementById('liftVal');
+        const compTxt = document.getElementById('complexityVal');
+        const statusLbl = document.getElementById('statusLabel');
+        const container = document.getElementById('simContainer');
+        const pulse = document.getElementById('insightPulse');
+        const insightLvl = document.getElementById('insightLevel');
+        const line = document.getElementById('efficiencyLine');
+
+        function updateSimulation() {
+            const val = parseInt(range.value);
+            volTxt.innerText = `${(val * 0.25).toFixed(1)} TB`;
+            liftTxt.innerText = `+${Math.floor(val * 0.35)}%`;
+            
+            if(val < 30) {
+                compTxt.innerText = "Low";
+                statusLbl.innerText = val > 0 ? "Analyzing Structures..." : "Stand-by Mode";
+            } else if(val < 70) {
+                compTxt.innerText = "Medium";
+                statusLbl.innerText = "Scaling Intelligence...";
+            } else {
+                compTxt.innerText = "Enterprise";
+                statusLbl.innerText = "High-Performance Mode Active";
+            }
+
+            pulse.style.opacity = val / 100;
+            pulse.style.transform = `scale(${val / 100})`;
+            insightLvl.innerText = `${val}%`;
+
+            const curve = 288 - (val * 2.2);
+            line.setAttribute('d', `M 0 288 Q ${150 + (val)} ${curve} 450 ${curve - 20}`);
+            line.style.opacity = 0.2 + (val / 100);
+
+            if (val > 5 && Math.random() > 0.3) {
+                createDot(val);
+            }
+        }
+
+        function createDot(val) {
+            const dot = document.createElement('div');
+            dot.className = 'data-dot';
+            const side = Math.random() > 0.5;
+            dot.style.left = side ? '-10px' : '100%';
+            dot.style.top = Math.random() * 100 + '%';
+            container.appendChild(dot);
+            setTimeout(() => {
+                dot.style.transition = `all ${2.5 - (val/50)}s cubic-bezier(0.4, 0, 0.2, 1)`;
+                dot.style.opacity = '1';
+                dot.style.left = '50%';
+                dot.style.top = '50%';
+                dot.style.transform = 'translate(-50%, -50%)';
+            }, 10);
+            setTimeout(() => { dot.remove(); }, 2500);
+        }
+
+        range.addEventListener('input', updateSimulation);
+    </script>
+</body>
+</html>
